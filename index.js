@@ -80,4 +80,12 @@ export default class ElectronStore extends Conf {
 			throw new Error(error);
 		}
 	}
+
+	get(key, defaultValue) {
+		if (key === undefined || key === null) {
+			return defaultValue;
+		}
+
+		return super.get(key, defaultValue);
+	}
 }
