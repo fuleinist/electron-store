@@ -61,4 +61,14 @@ export default class ElectronStore<T extends Record<string, any> = Record<string
  	Returns a promise that resolves when the editor has been opened, or rejects if it failed to open.
 	*/
 	openInEditor(): Promise<void>;
+
+	/**
+	Get an item.
+
+	Throws a `TypeError` if `key` is `undefined`, as `undefined` is not a valid store key. Use the `store` property to access the entire store contents.
+	*/
+	get<Key extends keyof T>(key: Key): T[Key];
+	get<Key extends keyof T>(key: Key, defaultValue: T[Key]): T[Key];
+	get<Key extends string>(key: Exclude<Key, keyof T>, defaultValue?: unknown): unknown;
+	get<Key extends string>(key: Exclude<Key, keyof T>): unknown;
 }

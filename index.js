@@ -80,4 +80,12 @@ export default class ElectronStore extends Conf {
 			throw new Error(error);
 		}
 	}
+
+	get(key, defaultValue) {
+		if (key === undefined) {
+			throw new TypeError('The key argument must be defined. To get the entire store, use the `store` property instead.');
+		}
+
+		return super.get(key, defaultValue);
+	}
 }
