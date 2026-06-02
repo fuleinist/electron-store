@@ -52,6 +52,7 @@ export default class ElectronStore extends Conf {
 
 		options = {
 			name: 'config',
+			projectName: app?.getName?.() ?? 'electron-store',
 			...options,
 		};
 
