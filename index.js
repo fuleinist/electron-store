@@ -82,8 +82,9 @@ export default class ElectronStore extends Conf {
 	}
 
 	get(key, defaultValue) {
-		if (key === undefined) {
-			throw new TypeError('The key argument must be defined. To get the entire store, use the `store` property instead.');
+		if (key === undefined || key === null) {
+			const actualType = key === undefined ? 'undefined' : 'null';
+			throw new TypeError('Expected `key` to be of type `string`, got `' + actualType + '`');
 		}
 
 		return super.get(key, defaultValue);
