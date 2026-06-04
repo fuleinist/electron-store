@@ -3,7 +3,10 @@ import Conf, {type Options as ConfigOptions} from 'conf';
 
 export {Schema} from 'conf';
 
-export type Options<T extends Record<string, any>> = Except<ConfigOptions<T>, 'configName' | 'projectName' | 'projectVersion' | 'projectSuffix'> & {
+// Override Deserialize to allow undefined return (e.g. for yaml.safeLoad which can return undefined)
+export type Deserialize<T> = (text: string) => T | undefined;
+
+export type Options<T extends Record<string, any>> = Except<ConfigOptions<T>, 'configName' | 'projectName' | 'projectVersion' | 'projectSuffix' | 'deserialize'> & {
 	/**
 	Name of the storage file (without extension).
 
@@ -12,6 +15,15 @@ export type Options<T extends Record<string, any>> = Except<ConfigOptions<T>, 'c
 	@default 'config'
 	*/
 	readonly name?: string;
+
+	/**
+	Function to deserialize the config object from a UTF-8 string when reading the config file.
+
+	You would usually not need this, but it could be useful if you want to use a format other than JSON.
+
+	@default JSON.parse
+	*/
+	readonly deserialize?: Deserialize<T>;
 };
 
 /**
