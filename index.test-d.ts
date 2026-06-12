@@ -61,3 +61,12 @@ const offDidChange = typedStore.onDidChange(
 
 expectAssignable<() => void>(offDidChange);
 offDidChange();
+
+// Test that deserialize can return undefined (for yaml.safeLoad and similar functions)
+// See: https://github.com/sindresorhus/electron-store/issues/133
+// Note: yaml.safeLoad can return undefined for invalid input
+declare const yamlSafeLoad: (text: string) => Record<string, unknown> | undefined;
+const storeWithYaml = new Store({
+	defaults: {},
+	deserialize: yamlSafeLoad,
+});
